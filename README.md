@@ -1,4 +1,4 @@
-﻿# AI-Based Estimation of Post-Harvest Groundnut Shell Biomass & Utilization Potential
+# AI-Based Estimation of Post-Harvest Groundnut Shell Biomass & Utilization Potential
 
 An end-to-end machine learning system that estimates groundnut shell biomass after harvest by fusing multi-source **Earth Observation satellite data (MODIS Terra 250m)**, **NASA POWER Agro-Climatology**, **root-zone soil moisture**, and **ICRISAT ground-truth crop statistics**. The system provides rigorous **model comparisons**, an **improved hybrid ensemble model**, **Explainable AI (XAI via TreeSHAP)**, and calculates the **downstream utilization potential** (bioenergy, solid fuel briquettes, biochar, and carbon offsets).
 
@@ -114,35 +114,35 @@ python main.py
 ### Run Individual Components
 - **Step 5 (Model Comparison)**:
   ```bash
-  python src/14_model_comparison.py
+  python scripts/14_model_comparison.py
   ```
 - **Step 6 (Train Improved Hybrid Model)**:
   ```bash
-  python src/13_improved_hybrid_model.py
+  python scripts/13_improved_hybrid_model.py
   ```
 - **Step 7 & 9 (Biomass & Utilization Potential)**:
   ```bash
-  python src/15_biomass_utilization.py
+  python scripts/15_biomass_utilization.py
   ```
 - **Step 8 (XAI SHAP Analysis)**:
   ```bash
-  python src/16_xai_explanation.py
+  python scripts/16_xai_explanation.py
   ```
 
 ### Launch Interactive Web Application
 ```bash
-python app/app.py
+python app.py
 ```
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
+Open [http://127.0.0.1:5001](http://127.0.0.1:5001) in your browser.
 
 ---
 
 ## 6. Generated Output Artifacts
 
 - `outputs/model_comparison_results.csv` — Benchmark table comparing Ridge, RF, XGBoost, and Hybrid.
-- `outputs/model_comparison_metrics.png` — Grouped bar chart comparing MAE, RMSE, and $R^2$.
+- `figures/model_comparison_metrics.png` — Grouped bar chart comparing MAE, RMSE, and $R^2$.
 - `outputs/district_biomass_utilization_summary.csv` — District-level biomass and energy summary.
-- `outputs/xai_global_feature_importance.png` — Global SHAP feature ranking plot.
-- `outputs/xai_local_district_explanation.png` — Local SHAP district attribution waterfall plot.
+- `figures/xai_global_feature_importance.png` — Global SHAP feature ranking plot.
+- `figures/xai_local_district_explanation.png` — Local SHAP district attribution waterfall plot.
 - `outputs/shap_detailed_analysis.csv` — Numerical SHAP importance table.
 - `models/hybrid_biomass_model.pkl` — Serialized hybrid ensemble model.

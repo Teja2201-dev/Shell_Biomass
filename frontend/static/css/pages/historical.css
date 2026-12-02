@@ -1,0 +1,51 @@
+.hist-query-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    gap: var(--space-4);
+    align-items: flex-end;
+}
+.hist-filter-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr 1fr 1.2fr auto;
+    gap: var(--space-3);
+    align-items: flex-end;
+    margin-bottom: var(--space-4);
+}
+@media (max-width: 992px) {
+    .hist-query-form {
+        grid-template-columns: 1fr 1fr;
+    }
+    .hist-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 640px) {
+    .hist-query-form {
+        grid-template-columns: 1fr;
+    }
+    .hist-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.year-chip {
+    padding: 4px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.year-chip:hover {
+    background: var(--color-green-light);
+    color: var(--color-green-primary);
+    border-color: var(--color-green-accent);
+}
+.year-chip-archive {
+    border-color: var(--color-green-border);
+    color: var(--color-green-primary);
+    background: var(--color-surface-muted);
+}

@@ -1,0 +1,147 @@
+<!-- ========================================================================= -->
+<!-- 1. HERO SECTION (12-Column Grid, Editorial Typography, Singular Focus)   -->
+<!-- ========================================================================= -->
+<section class="hero-wrapper" id="hero">
+    <div class="grid-12" style="align-items: stretch;">
+        <!-- Left Column (Span 7): Title, Mission, CTAs, 4 Stats -->
+        <div class="col-7 col-md-12">
+            <div class="hero-headline-tag">
+                <span class="status-beacon-live" aria-hidden="true"></span>
+                <span>ICRISAT &bull; NASA POWER &bull; MODIS TERRA AI PLATFORM</span>
+            </div>
+
+            <h1 class="hero-title">
+                Turn Groundnut Shell Residue Into <span class="text-serif-accent">Clean Bioenergy</span> &amp; Rural Wealth.
+            </h1>
+
+            <p class="hero-subtitle">
+                AI-driven post-harvest estimation combining <strong>18 continuous cropping seasons</strong> with <strong>daily NASA weather telemetry</strong> and <strong>250m satellite canopy reflectance</strong> across Andhra Pradesh.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="/predict" class="btn btn-primary btn-lg">
+                    <svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+                    </svg>
+                    <span>Launch Land Predictor</span>
+                </a>
+
+                <a href="#pipeline" class="btn btn-secondary btn-lg" onclick="switchHomeTopic('pipeline', true)">
+                    <svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>Explore 9-Stage AI Pipeline</span>
+                </a>
+            </div>
+
+            <!-- 4-Stat Value Strip -->
+            <div class="stat-strip">
+                <div class="stat-strip-item">
+                    <div class="stat-strip-icon" aria-hidden="true">
+                        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-strip-val">18 Yrs</div>
+                        <div class="stat-strip-label">Ground Truth Archive</div>
+                    </div>
+                </div>
+
+                <div class="stat-strip-item">
+                    <div class="stat-strip-icon" aria-hidden="true">
+                        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-strip-val">1.43 MWh</div>
+                        <div class="stat-strip-label">Power Output / Tonne</div>
+                    </div>
+                </div>
+
+                <div class="stat-strip-item">
+                    <div class="stat-strip-icon" aria-hidden="true">
+                        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-strip-val">~28.5%</div>
+                        <div class="stat-strip-label">Shell-to-Pod Mass</div>
+                    </div>
+                </div>
+
+                <div class="stat-strip-item">
+                    <div class="stat-strip-icon" aria-hidden="true">
+                        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-strip-val">23 Plants</div>
+                        <div class="stat-strip-label">Mapped Off-Takers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column (Span 5): Instant Regional Estimator Card -->
+        <div class="col-5 col-md-12">
+            <div class="estimator-box" id="estimator">
+                <div>
+                    <div class="estimator-header">
+                        <div>
+                            <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-green-primary); margin: 0;">
+                                Instant Regional Estimator
+                            </h2>
+                            <div style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px;">
+                                Calibrated against 198 district-season holdout observations
+                            </div>
+                        </div>
+                        <span class="badge badge-success">Live Engine</span>
+                    </div>
+
+                    <!-- District Selection with Search Filter -->
+                    <div class="form-group">
+                        <label for="heroDistrictSearch" class="form-label">
+                            <svg class="icon-svg icon-xs" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>1. District (Andhra Pradesh)</span>
+                        </label>
+                        <div class="searchable-wrap">
+                            <svg class="icon-svg icon-xs searchable-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="heroDistrictSearch" placeholder="Type to filter district (e.g. Ananthapur)..." class="searchable-input" aria-label="Search district filter">
+                            <select id="heroDistrictSelect" class="form-select" aria-label="Select District">
+                                {% for d in districts %}
+                                <option value="{{ d }}" {% if d == 'Ananthapur' %}selected{% endif %}>{{ d }} District</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Cropping Season Selection with Quick Pills -->
+                    <div class="form-group">
+                        <label for="heroYearSelect" class="form-label">
+                            <svg class="icon-svg icon-xs" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>
+                            <span>2. Cropping Season Year</span>
+                        </label>
+                        <div class="season-toggle-strip" role="group" aria-label="Quick Year Toggles">
+                            <button type="button" class="season-chip active" data-year="2017">2017</button>
+                            <button type="button" class="season-chip" data-year="2016">2016</button>
+                            <button type="button" class="season-chip" data-year="2015">2015</button>
+                            <button type="button" class="season-chip" data-year="2010">2010</button>
+                        </div>
+                        <select id="heroYearSelect" class="form-select" aria-label="Select Year">
+                            {% for y in years %}
+                            <option value="{{ y }}" {% if y == 2017 %}selected{% endif %}>{{ y }} Season</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Form Actions: Recalculate + Reset -->
+                <div style="display: flex; gap: var(--space-3); margin-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4);">
+                    <button type="button" id="heroEstimateBtn" class="btn btn-primary" style="flex: 2;">
+                        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Calculate Estimate</span>
+                    </button>
+                    <button type="button" id="heroResetBtn" class="btn btn-secondary" style="flex: 1;" title="Reset selection to Ananthapur 2017 baseline">
+                        <span>↺ Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,49 @@
+<!-- PANEL 1: REGIONAL INTELLIGENCE BOARD -->
+<section id="panel-regional" class="topic-panel active" role="tabpanel" aria-labelledby="tab-regional" style="margin-bottom: var(--space-12);">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3 class="card-title">Regional Agro-Meteorological Summary</h3>
+                <div style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px;">
+                    Groundnut cultivation extent, byproduct conversion breakdown, and economic recovery factors
+                </div>
+            </div>
+            <span class="badge badge-success">ICRISAT Gazetted</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
+            <div style="background: var(--color-bg-subtle); border-radius: var(--radius); padding: var(--space-4);">
+                <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Cultivated Groundnut Area</div>
+                <div id="displayCropArea" style="font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 800; color: var(--color-green-primary); margin-top: 4px;">423,120 ha</div>
+                <div style="font-size: var(--text-xs); color: var(--color-text-muted);">Verified satellite parcel index</div>
+            </div>
+
+            <div style="background: var(--color-bg-subtle); border-radius: var(--radius); padding: var(--space-4);">
+                <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Per-Acre Density</div>
+                <div style="font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 800; color: var(--color-green-primary); margin-top: 4px;"><span id="displayBiomassKgAcre">87.0</span> kg / ac</div>
+                <div style="font-size: var(--text-xs); color: var(--color-text-muted);">Farm field operational rate</div>
+            </div>
+
+            <div style="background: var(--color-bg-subtle); border-radius: var(--radius); padding: var(--space-4);">
+                <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Gross Byproduct Value</div>
+                <div style="font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 800; color: var(--color-gold); margin-top: 4px;">₹ <span id="displayBiomassRevenue">18.2</span> Cr</div>
+                <div style="font-size: var(--text-xs); color: var(--color-text-muted);">At ₹ 2,000 / Tonne farmgate</div>
+            </div>
+
+            <div style="background: var(--color-bg-subtle); border-radius: var(--radius); padding: var(--space-4);">
+                <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Clean Energy Potential</div>
+                <div style="font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 800; color: var(--color-green-primary); margin-top: 4px;">130.9 GWh</div>
+                <div style="font-size: var(--text-xs); color: var(--color-text-muted);">Calorific equivalence: 18.5 MJ/kg</div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--color-surface-muted); border-radius: var(--radius); padding: 14px 18px; border: 1px solid var(--color-border-subtle);">
+            <div style="font-size: var(--text-sm); color: var(--color-text-muted);">
+                Need custom farm coordinates or simulated rainfall scenarios for upcoming seasons?
+            </div>
+            <a href="/predict" class="btn btn-primary btn-sm">
+                <span>Open Custom Land Predictor &rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>

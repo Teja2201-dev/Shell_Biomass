@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}AI-Based Estimation of Post Harvest Groundnut Shell Biomass - Agricultural Decision Platform{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+{% endblock %}
+
+{% block content %}
+{% include "components/home_hero.html" %}
+{% include "components/home_results.html" %}
+{% include "components/home_tabs.html" %}
+
+<!-- ========================================================================= -->
+<!-- 4. TOPIC PANELS (Only one active at a time)                               -->
+<!-- ========================================================================= -->
+{% include "components/home_panel_regional.html" %}
+{% include "components/home_panel_pipeline.html" %}
+{% include "components/home_panel_utilization.html" %}
+{% include "components/home_panel_tools.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pages/home.js') }}"></script>
+{% endblock %}

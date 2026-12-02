@@ -27,8 +27,16 @@ Thumbs.db
 *.h5
 *.nc
 
-# Scratch development scripts
+# Scratch & intermediate local build workspaces
 scratch/
+paper_build/
+
+# Secrets, local env files, backups & SQLite runtime journals
+.env
+.env.*
+*.bak
+*.db-journal
+*.db-wal
 
 # IDE files
 .idea/
