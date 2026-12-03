@@ -7,17 +7,16 @@
 {% endblock %}
 
 {% block content %}
-<div class="content-container">
     <!-- Marketplace Hero Banner -->
     <div class="market-hero">
-        <div style="font-size: 11px; font-weight: 700; color: #D1FAE5; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: var(--space-2); display: flex; align-items: center; gap: 6px;">
+        <div style="font-size: 11px; font-weight: 600; color: #D1FAE5; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: var(--space-2); display: flex; align-items: center; gap: 6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12 6 12 12 16 14"/>
             </svg>
             Interactive Circular Economy &amp; Logistics Pricing Engine
         </div>
-        <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; margin-bottom: var(--space-2); letter-spacing: -0.02em; color: #FFFFFF;">
+        <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 700; margin-bottom: var(--space-2); letter-spacing: -0.02em; color: #FFFFFF;">
             Company-Specific Distance, Transport &amp; Profit Calculator
         </h1>
         <p style="font-size: var(--text-sm); color: rgba(255, 255, 255, 0.9); max-width: 820px; line-height: var(--leading-relaxed);">
@@ -30,10 +29,10 @@
         <form method="GET" action="/marketplace" id="marketFilterForm">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); align-items: flex-end;">
                 <div>
-                    <label style="font-weight: 700; font-size: var(--text-xs); color: var(--color-green-primary); margin-bottom: var(--space-1); display: block; text-transform: uppercase; letter-spacing: 0.5px;">
+                    <label style="font-weight: 600; font-size: var(--text-xs); color: var(--color-green-primary); margin-bottom: var(--space-1); display: block;">
                         Farm / Hub District (Origin)
                     </label>
-                    <select name="district" id="marketDistrictSelect" class="form-input" style="width: 100%;">
+                    <select name="district" id="marketDistrictSelect" class="form-select">
                         {% for d in districts %}
                             <option value="{{ d }}" {% if d == selected_district %}selected{% endif %}>{{ d }}</option>
                         {% endfor %}
@@ -41,20 +40,20 @@
                 </div>
 
                 <div>
-                    <label style="font-weight: 700; font-size: var(--text-xs); color: var(--color-green-primary); margin-bottom: var(--space-1); display: block; text-transform: uppercase; letter-spacing: 0.5px;">
+                    <label style="font-weight: 600; font-size: var(--text-xs); color: var(--color-green-primary); margin-bottom: var(--space-1); display: block;">
                         Available Shell Biomass
                     </label>
-                    <div style="position: relative;">
-                        <input type="number" step="any" min="0.1" max="100000" id="biomassInput" name="biomass_tonnes" value="{{ biomass_tonnes }}" class="form-input" style="width: 100%; padding-right: 64px; font-family: var(--font-mono); font-weight: 700;">
-                        <span style="position: absolute; right: 12px; top: 12px; font-size: 11px; font-weight: 700; color: var(--color-text-subtle);">Tonnes</span>
+                    <div class="biomass-input-wrap">
+                        <input type="number" step="any" min="0.1" max="100000" id="biomassInput" name="biomass_tonnes" value="{{ biomass_tonnes }}" class="form-control">
+                        <span class="biomass-input-suffix">Tonnes</span>
                     </div>
                 </div>
 
                 <div>
-                    <label style="font-weight: 700; font-size: var(--text-xs); color: var(--color-green-primary); margin-bottom: var(--space-1); display: block; text-transform: uppercase; letter-spacing: 0.5px;">
+                    <label style="font-weight: 600; font-size: var(--text-xs); color: var(--color-green-primary); margin-bottom: var(--space-1); display: block;">
                         Target Off-Take Product
                     </label>
-                    <select name="product" id="productSelect" class="form-input" style="width: 100%;">
+                    <select name="product" id="productSelect" class="form-select">
                         <option value="all" {% if selected_product == 'all' %}selected{% endif %}>All Compatible Products</option>
                         <option value="briquettes" {% if selected_product == 'briquettes' %}selected{% endif %}>Solid Biomass Briquettes</option>
                         <option value="pellets" {% if selected_product == 'pellets' %}selected{% endif %}>Power Co-firing Pellets</option>
@@ -65,12 +64,14 @@
 
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-1);">
-                        <label style="font-weight: 700; font-size: var(--text-xs); color: var(--color-green-primary); text-transform: uppercase; letter-spacing: 0.5px;">
+                        <label style="font-weight: 600; font-size: var(--text-xs); color: var(--color-green-primary);">
                             Max Freight Radius
                         </label>
-                        <span id="radiusLabel" style="font-family: var(--font-mono); font-weight: 800; color: var(--color-green-accent); font-size: var(--text-xs);">{{ max_radius|int }} km</span>
+                        <span id="radiusLabel" style="font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--color-green-accent); font-size: var(--text-xs);">{{ max_radius|int }} km</span>
                     </div>
-                    <input type="range" name="radius" id="radiusRangeInput" min="20" max="400" step="10" value="{{ max_radius }}" style="width: 100%; accent-color: var(--color-green-accent); cursor: pointer; margin-top: 6px;">
+                    <div style="height: 44px; display: flex; align-items: center;">
+                        <input type="range" name="radius" id="radiusRangeInput" min="20" max="400" step="10" value="{{ max_radius }}" style="width: 100%; accent-color: var(--color-green-accent); cursor: pointer;">
+                    </div>
                 </div>
 
                 <input type="hidden" name="factory_id" id="hiddenFactoryId" value="{{ selected_factory.factory_id if selected_factory else '' }}">
@@ -103,10 +104,10 @@
 
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-3); padding-top: var(--space-2);">
             <div>
-                <div id="dealCategorySubtitle" style="font-size: 11px; font-weight: 700; color: var(--color-green-accent); text-transform: uppercase; letter-spacing: 0.5px;">
+                <div id="dealCategorySubtitle" style="font-size: 11px; font-weight: 600; color: var(--color-green-accent); text-transform: uppercase; letter-spacing: 0.5px;">
                     {{ selected_factory.category }} &bull; {{ selected_factory.sub_category }}
                 </div>
-                <h2 id="dealCompanyName" style="font-family: var(--font-display); font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 800; color: var(--color-green-primary); margin: 3px 0;">
+                <h2 id="dealCompanyName" style="font-family: var(--font-display); font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 700; color: var(--color-green-primary); margin: 3px 0;">
                     {{ selected_factory.name }}
                 </h2>
                 <div style="font-size: var(--text-xs); color: var(--color-text-muted); display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; align-items: center;">
@@ -124,12 +125,12 @@
                 </div>
             </div>
 
-            <div style="text-align: right;">
+            <div class="deal-spec-block">
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-subtle);">Target Fuel Spec</div>
-                <div id="dealProductBadge" style="font-size: var(--text-base); font-weight: 800; color: var(--color-green-primary); margin: 2px 0;">
+                <div id="dealProductBadge" style="font-size: var(--text-base); font-weight: 700; color: var(--color-green-primary); margin: 2px 0;">
                     {{ selected_factory.product_offered }}
                 </div>
-                <div id="dealBuyingPrice" style="font-size: var(--text-sm); font-weight: 800; color: var(--color-green-accent); font-family: var(--font-mono);">
+                <div id="dealBuyingPrice" style="font-size: var(--text-sm); font-weight: 600; color: var(--color-green-accent); font-family: var(--font-mono); font-variant-numeric: tabular-nums;">
                     Offered Rate: &#8377; {{ "{:,.0f}".format(selected_factory.buying_price_per_tonne_inr) }} / Tonne
                 </div>
             </div>
@@ -137,10 +138,10 @@
 
         <!-- Quick Company Selector Dropdown -->
         <div style="background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 12px 18px; margin: var(--space-4) 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-            <span style="font-weight: 700; font-size: var(--text-xs); color: var(--color-green-primary); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px;">
+            <span style="font-weight: 600; font-size: var(--text-xs); color: var(--color-green-primary); white-space: nowrap;">
                 Switch Selected Buyer:
             </span>
-            <select id="companyDropdown" class="form-input" style="flex: 1; min-width: 260px; font-size: var(--text-sm); font-weight: 600;">
+            <select id="companyDropdown" class="form-select" style="flex: 1; min-width: min(100%, 260px); width: auto; font-size: var(--text-sm); font-weight: 500;">
                 {% for f in match_results.matched_factories %}
                     <option value="{{ f.factory_id }}" {% if f.factory_id == selected_factory.factory_id %}selected{% endif %}>
                         {{ f.name }} ({{ f.distance_km }} km away) &mdash; Buying at &#8377; {{ "{:,.0f}".format(f.buying_price_per_tonne_inr) }}/T
@@ -158,7 +159,7 @@
             <div class="profit-side-box profit-side-farmer">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-size: 11px; font-weight: 800; color: var(--color-green-primary); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 5px;">
+                        <span style="font-size: 11px; font-weight: 600; color: var(--color-green-primary); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 5px;">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                             Farmer / Producer Economics
                         </span>
@@ -178,7 +179,7 @@
                     </div>
                     <div class="balance-row">
                         <span>Gross Sales Revenue (at &#8377; <span id="farmerRate">{{ "{:,.0f}".format(selected_factory.buying_price_per_tonne_inr) }}</span>/T)</span>
-                        <span style="font-family: var(--font-mono); font-weight: 700;">&#8377; <span id="farmerGross">{{ "{:,.0f}".format(selected_factory.gross_revenue_inr) }}</span></span>
+                        <span style="font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600;">&#8377; <span id="farmerGross">{{ "{:,.0f}".format(selected_factory.gross_revenue_inr) }}</span></span>
                     </div>
                     <div class="balance-row" style="color: var(--color-danger);">
                         <span>&minus; Conversion / Processing Cost</span>
@@ -191,10 +192,10 @@
                 </div>
 
                 <div style="background: var(--color-surface); border: 1.5px solid var(--color-green-accent); border-radius: var(--radius); padding: 14px; margin-top: var(--space-4); box-shadow: var(--shadow-sm);">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--color-green-primary); text-transform: uppercase; letter-spacing: 0.5px;">
+                    <div style="font-size: 11px; font-weight: 600; color: var(--color-green-primary); text-transform: uppercase; letter-spacing: 0.5px;">
                         Net Profit In-Hand to Producer
                     </div>
-                    <div id="farmerNetProfit" style="font-size: 28px; font-weight: 800; color: var(--color-green-accent); line-height: 1.1; margin: 4px 0; font-family: var(--font-mono); letter-spacing: -0.03em;">
+                    <div id="farmerNetProfit" style="font-size: 28px; font-weight: 700; color: var(--color-green-accent); line-height: 1.1; margin: 4px 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em;">
                         + &#8377; {{ "{:,.0f}".format(selected_factory.producer_net_profit_inr) }}
                     </div>
                     <div style="font-size: 11.5px; color: var(--color-text-muted);">
@@ -207,7 +208,7 @@
             <div class="profit-side-box profit-side-industry">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-size: 11px; font-weight: 800; color: var(--color-brown); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 5px;">
+                        <span style="font-size: 11px; font-weight: 600; color: var(--color-brown); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 5px;">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
                             Buying Industry Cost Savings &amp; ESG
                         </span>
@@ -231,7 +232,7 @@
                     </div>
                     <div class="balance-row" style="color: var(--color-green-accent);">
                         <span>+ Direct Thermal Fuel Bill Savings</span>
-                        <span style="font-family: var(--font-mono); font-weight: 700;">+ &#8377; <span id="industryDirectSavings">{{ "{:,.0f}".format(selected_factory.factory_fuel_savings_inr) }}</span></span>
+                        <span style="font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600;">+ &#8377; <span id="industryDirectSavings">{{ "{:,.0f}".format(selected_factory.factory_fuel_savings_inr) }}</span></span>
                     </div>
                     <div class="balance-row" style="color: var(--color-brown);">
                         <span>+ Carbon Credit &amp; ESG Offset Value</span>
@@ -240,10 +241,10 @@
                 </div>
 
                 <div style="background: var(--color-surface); border: 1.5px solid var(--color-gold-border); border-radius: var(--radius); padding: 14px; margin-top: var(--space-4); box-shadow: var(--shadow-sm);">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--color-brown); text-transform: uppercase; letter-spacing: 0.5px;">
+                    <div style="font-size: 11px; font-weight: 600; color: var(--color-brown); text-transform: uppercase; letter-spacing: 0.5px;">
                         Total Plant Net Economic Benefit
                     </div>
-                    <div id="industryNetBenefit" style="font-size: 28px; font-weight: 800; color: var(--color-gold); line-height: 1.1; margin: 4px 0; font-family: var(--font-mono); letter-spacing: -0.03em;">
+                    <div id="industryNetBenefit" style="font-size: 28px; font-weight: 700; color: var(--color-gold); line-height: 1.1; margin: 4px 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em;">
                         + &#8377; {{ "{:,.0f}".format(selected_factory.factory_total_benefit_inr) }}
                     </div>
                     <div style="font-size: 11.5px; color: var(--color-text-muted);">
@@ -277,7 +278,7 @@
     <!-- 2. ALL MATCHED COMPANIES DIRECTORY (CLICK TO SELECT ANY COMPANY) -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); flex-wrap: wrap; gap: 8px;">
         <div>
-            <h2 style="font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 800; color: var(--color-green-primary);">
+            <h2 style="font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 700; color: var(--color-green-primary);">
                 Available Factory Off-Takers ({{ match_results.total_matched }} Nearby)
             </h2>
             <p style="font-size: var(--text-xs); color: var(--color-text-muted);">
@@ -299,7 +300,7 @@
                         <span class="badge badge-success" style="font-size: 10px; margin-bottom: 4px;">
                             {{ fac.category }}
                         </span>
-                        <h3 style="font-size: var(--text-base); font-weight: 800; color: var(--color-green-primary); margin-top: 4px; line-height: var(--leading-snug);">
+                        <h3 style="font-size: var(--text-base); font-weight: 600; color: var(--color-green-primary); margin-top: 4px; line-height: var(--leading-snug);">
                             {{ fac.name }}
                         </h3>
                         <div style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 3px; display: flex; align-items: center; gap: 4px;">
@@ -323,15 +324,15 @@
                 <div style="background: var(--color-surface-muted); border-radius: var(--radius-sm); padding: 10px 12px; font-size: var(--text-xs); margin-bottom: 12px; border: 1px solid var(--color-border-subtle);">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
                         <span style="color: var(--color-text-muted);">Freight ({{ fac.distance_km }} km):</span>
-                        <span style="color: var(--color-brown); font-weight: 700; font-family: var(--font-mono);">&#8377; {{ "{:,.0f}".format(fac.transport_cost_inr) }}</span>
+                        <span style="color: var(--color-brown); font-weight: 600; font-family: var(--font-mono); font-variant-numeric: tabular-nums;">&#8377; {{ "{:,.0f}".format(fac.transport_cost_inr) }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                        <span style="color: var(--color-green-primary); font-weight: 600;">Farmer Net Profit:</span>
-                        <span style="color: var(--color-green-accent); font-weight: 800; font-family: var(--font-mono);">+ &#8377; {{ "{:,.0f}".format(fac.producer_net_profit_inr) }}</span>
+                        <span style="color: var(--color-green-primary); font-weight: 500;">Farmer Net Profit:</span>
+                        <span style="color: var(--color-green-accent); font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums;">+ &#8377; {{ "{:,.0f}".format(fac.producer_net_profit_inr) }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--color-brown); font-weight: 600;">Factory Coal Savings:</span>
-                        <span style="color: var(--color-gold); font-weight: 800; font-family: var(--font-mono);">+ &#8377; {{ "{:,.0f}".format(fac.factory_total_benefit_inr) }}</span>
+                        <span style="color: var(--color-brown); font-weight: 500;">Factory Coal Savings:</span>
+                        <span style="color: var(--color-gold); font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums;">+ &#8377; {{ "{:,.0f}".format(fac.factory_total_benefit_inr) }}</span>
                     </div>
                 </div>
 
@@ -341,7 +342,7 @@
             </div>
 
             <div style="border-top: 1px solid var(--color-border); padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
-                <span class="factory-status-text" style="font-size: 11px; font-weight: 700; color: {% if selected_factory and fac.factory_id == selected_factory.factory_id %}var(--color-green-accent){% else %}var(--color-text-subtle){% endif %};">
+                <span class="factory-status-text" style="font-size: 11px; font-weight: 600; color: {% if selected_factory and fac.factory_id == selected_factory.factory_id %}var(--color-green-accent){% else %}var(--color-text-subtle){% endif %};">
                     {% if selected_factory and fac.factory_id == selected_factory.factory_id %}
                         &check; Currently Active Deal
                     {% else %}
@@ -372,7 +373,6 @@
         </a>
     </div>
     {% endif %}
-</div>
 
 <!-- Embedded Factory JSON Database for Instant Client-Side Switching -->
 <script id="marketplace-data" type="application/json">

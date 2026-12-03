@@ -1,10 +1,10 @@
 .db-hero {
-    background: linear-gradient(135deg, var(--color-green-primary) 0%, #295730 55%, var(--color-green-accent) 100%);
+    background: var(--color-green-primary);
     border-radius: var(--radius-xl);
     padding: var(--space-8);
     color: var(--color-text-inverse);
     margin-bottom: var(--space-6);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
 }
@@ -37,7 +37,7 @@
     padding: 8px 16px;
     border-radius: var(--radius-sm);
     font-size: var(--text-xs);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     color: var(--color-text-muted);
     background: var(--color-surface);
@@ -56,16 +56,17 @@
     background: var(--color-green-primary);
     color: white;
     border-color: var(--color-green-primary);
-    box-shadow: 0 4px 10px rgba(31, 66, 37, 0.25);
+    box-shadow: var(--shadow-sm);
 }
 .db-count-badge {
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 600;
     padding: 2px 7px;
     border-radius: var(--radius-pill);
     background: var(--color-bg-subtle);
     color: var(--color-text-muted);
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
 }
 .table-tab-btn.active .db-count-badge {
     background: rgba(255, 255, 255, 0.22);
@@ -87,10 +88,9 @@
 .db-data-table th {
     background: var(--color-surface-muted);
     color: var(--color-green-primary);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-size: 12px;
     padding: 11px 16px;
     border-bottom: 2px solid var(--color-border);
     white-space: nowrap;
@@ -102,6 +102,7 @@
     color: var(--color-text);
     white-space: nowrap;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
 }
 .db-data-table tr:hover td {
     background: var(--color-green-light);
