@@ -7,8 +7,10 @@ import tempfile
 import unittest
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
+BACKEND_ROOT = os.path.join(PROJECT_ROOT, "02_BACKEND")
+for _path in (BACKEND_ROOT, PROJECT_ROOT):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 os.environ["MPLCONFIGDIR"] = os.path.join(PROJECT_ROOT, ".matplotlib_cache")
 

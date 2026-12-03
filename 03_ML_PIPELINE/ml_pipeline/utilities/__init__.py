@@ -10,7 +10,7 @@ from backend.config import FEATURES, FEATURE_NAMES, PROJECT_ROOT, TARGET
 ROOT_DIR = Path(PROJECT_ROOT)
 RAW_DATA_DIR = ROOT_DIR / "data" / "raw"
 PROCESSED_DATA_DIR = ROOT_DIR / "data" / "processed"
-MODELS_DIR = ROOT_DIR / "models"
+MODELS_DIR = ROOT_DIR / "04_MODELS"
 OUTPUTS_DIR = ROOT_DIR / "outputs"
 
 DEFAULT_ICRISAT_PATH = RAW_DATA_DIR / "icrisat_andhra_pradesh_groundnut_2000_2017.csv"

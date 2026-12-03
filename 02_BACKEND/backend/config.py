@@ -5,8 +5,10 @@ Centralized configuration for the Groundnut Shell Biomass Flask application.
 import os
 import secrets
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")
+PROJECT_ROOT = os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
+FRONTEND_DIR = os.path.join(PROJECT_ROOT, "01_FRONTEND")
 
 FEATURES = [
     "mean_temperature_C",
@@ -51,7 +53,7 @@ class Config:
     DATA_PATH = os.path.join(
         PROJECT_ROOT, "data", "processed", "groundnut_biomass_dataset_2000_2017.csv"
     )
-    MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "hybrid_biomass_model.pkl")
+    MODEL_PATH = os.path.join(PROJECT_ROOT, "04_MODELS", "hybrid_biomass_model.pkl")
     COMPARISON_CSV = os.path.join(
         PROJECT_ROOT, "outputs", "model_comparison_results.csv"
     )

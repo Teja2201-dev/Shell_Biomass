@@ -18,7 +18,7 @@ DATA_PATH = os.path.join(PROJECT_ROOT, "data", "processed", "groundnut_biomass_d
 COMPARISON_CSV = os.path.join(PROJECT_ROOT, "outputs", "model_comparison_results.csv")
 SHAP_CSV = os.path.join(PROJECT_ROOT, "outputs", "shap_detailed_analysis.csv")
 OUTPUTS_DIR = os.path.join(PROJECT_ROOT, "outputs")
-TEMPLATES_DIR = os.path.join(PROJECT_ROOT, "frontend", "templates")
+TEMPLATES_DIR = os.path.join(PROJECT_ROOT, "01_FRONTEND", "templates")
 
 FEATURES = [
     "mean_temperature_C",

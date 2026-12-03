@@ -108,7 +108,7 @@ pip install -r requirements.txt
 
 ### Run End-to-End Pipeline (Flow Chart Steps 1 to 9)
 ```bash
-python main.py
+PYTHONPATH=02_BACKEND:03_ML_PIPELINE python MAIN.py
 ```
 
 ### Run Individual Components
@@ -131,9 +131,14 @@ python main.py
 
 ### Launch Interactive Web Application
 ```bash
-python app.py
+PYTHONPATH=02_BACKEND python APP.py
 ```
 Open [http://127.0.0.1:5001](http://127.0.0.1:5001) in your browser.
+
+For production WSGI serving (Render Free):
+```bash
+PYTHONPATH=02_BACKEND gunicorn APP:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+```
 
 ---
 
@@ -145,4 +150,4 @@ Open [http://127.0.0.1:5001](http://127.0.0.1:5001) in your browser.
 - `figures/xai_global_feature_importance.png` — Global SHAP feature ranking plot.
 - `figures/xai_local_district_explanation.png` — Local SHAP district attribution waterfall plot.
 - `outputs/shap_detailed_analysis.csv` — Numerical SHAP importance table.
-- `models/hybrid_biomass_model.pkl` — Serialized hybrid ensemble model.
+- `04_MODELS/hybrid_biomass_model.pkl` — Serialized hybrid ensemble model.

@@ -23,8 +23,13 @@ import time
 from pathlib import Path
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-if CURRENT_DIR not in sys.path:
-    sys.path.insert(0, CURRENT_DIR)
+for _path in (
+    os.path.join(CURRENT_DIR, "03_ML_PIPELINE"),
+    os.path.join(CURRENT_DIR, "02_BACKEND"),
+    CURRENT_DIR,
+):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from backend.ml.preprocessing import load_dataset
 from ml_pipeline.analysis.biomass_utilization_batch import compute_all_district_utilization
