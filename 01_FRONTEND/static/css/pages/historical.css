@@ -26,12 +26,16 @@
     .hist-filter-grid {
         grid-template-columns: 1fr;
     }
+    #detailCard {
+        padding: var(--space-4);
+    }
 }
 .year-chip {
     padding: 4px 11px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     border-radius: var(--radius-pill);
     border: 1px solid var(--color-border);
     background: var(--color-surface);

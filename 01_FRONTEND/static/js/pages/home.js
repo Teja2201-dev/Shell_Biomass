@@ -126,8 +126,8 @@ const BIOMASS_DATABASE = {"Ananthapur": {"2000": {"kg_ha": 223.13, "tonnes": 181
         if (displayRevenue) displayRevenue.textContent = ((data.tonnes * 2000) / 10000000).toFixed(1);
         if (displayHouseholds) displayHouseholds.textContent = Math.round(data.mwh / 2.0).toLocaleString('en-US');
         if (displayArea) displayArea.textContent = (data.area_ha || 0).toLocaleString('en-US') + ' ha';
-        if (displayEnergy) displayEnergy.textContent = Math.round(data.mwh || 0).toLocaleString('en-US') + ' MWh';
-        if (displayCo2) displayCo2.textContent = Math.round(data.co2 || 0).toLocaleString('en-US') + ' t';
+        if (displayEnergy) displayEnergy.textContent = Math.round(data.mwh || 0).toLocaleString('en-US');
+        if (displayCo2) displayCo2.textContent = Math.round(data.co2 || 0).toLocaleString('en-US');
 
         if (calibrationTag) {
             calibrationTag.innerHTML = 'Calibrated for ' + district + ', Season ' + year + ' &bull; Hybrid VotingRegressor Ensemble';
@@ -508,15 +508,15 @@ const PIPELINE_DATA = {
         let metricsHtml = '';
         step.metrics.forEach(function(m) {
             metricsHtml += '<div style="background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px 12px;">' +
-                '<div style="font-size: 10.5px; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">' + m.label + '</div>' +
-                '<div style="font-size: 13.5px; font-weight: 800; color: var(--color-green-primary); margin-top: 2px;">' + m.val + '</div>' +
+                '<div style="font-size: 10.5px; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase;">' + m.label + '</div>' +
+                '<div style="font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-green-primary); margin-top: 2px;">' + m.val + '</div>' +
                 '</div>';
         });
 
         let bulletsHtml = '';
         step.bullets.forEach(function(b) {
-            bulletsHtml += '<li style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 13px; color: var(--color-text); line-height: 1.5;">' +
-                '<span style="color: var(--color-green-accent); font-weight: 800;">&check;</span>' +
+            bulletsHtml += '<li style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 13px; color: var(--color-text); line-height: 1.55;">' +
+                '<span style="color: var(--color-green-accent); font-weight: 700;">&check;</span>' +
                 '<span>' + b + '</span>' +
                 '</li>';
         });
@@ -531,16 +531,16 @@ const PIPELINE_DATA = {
         if (viewMode === 'simple') {
             bodyHtml = 
                 '<div style="background: var(--color-green-light); border: 1px solid var(--color-green-border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px;">' +
-                    '<div style="font-size: 11px; font-weight: 800; color: var(--color-green-accent); text-transform: uppercase; margin-bottom: 4px;">Agronomic Context</div>' +
-                    '<div style="font-size: 14.5px; font-weight: 700; color: var(--color-green-primary); margin-bottom: 6px;">' + step.simpleTitle + '</div>' +
+                    '<div style="font-size: 11px; font-weight: 600; color: var(--color-green-accent); text-transform: uppercase; margin-bottom: 4px;">Agronomic Context</div>' +
+                    '<div style="font-size: 14.5px; font-weight: 600; color: var(--color-green-primary); margin-bottom: 6px;">' + step.simpleTitle + '</div>' +
                     '<p style="font-size: 13.5px; color: var(--color-text); line-height: 1.6; margin: 0 0 10px 0;">' + step.simpleSummary + '</p>' +
-                    '<div style="font-size: 12.5px; color: var(--color-text-muted); border-top: 1px dashed var(--color-green-border); padding-top: 8px;">' +
+                    '<div style="font-size: 12.5px; color: var(--color-text-muted); border-top: 1px dashed var(--color-green-border); padding-top: 8px; line-height: 1.5;">' +
                         '<strong>Why this step matters:</strong> ' + step.whyItMatters +
                     '</div>' +
                 '</div>' +
                 '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">' +
                     '<div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 16px;">' +
-                        '<div style="font-size: 11px; font-weight: 800; color: var(--color-green-primary); text-transform: uppercase; margin-bottom: 10px;">Process Highlights</div>' +
+                        '<div style="font-size: 11px; font-weight: 600; color: var(--color-green-primary); text-transform: uppercase; margin-bottom: 10px;">Process Highlights</div>' +
                         '<ul style="list-style: none; padding: 0; margin: 0;">' + bulletsHtml + '</ul>' +
                     '</div>' +
                     '<div style="display: flex; flex-direction: column; gap: 10px;">' +
@@ -552,21 +552,21 @@ const PIPELINE_DATA = {
             bodyHtml = 
                 '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px;">' +
                     '<div style="background: var(--color-bg-subtle); border-radius: var(--radius); padding: 14px;">' +
-                        '<div style="font-size: 10.5px; font-weight: 800; color: var(--color-brown); text-transform: uppercase;">Input Spec</div>' +
-                        '<div style="font-size: 12.5px; color: var(--color-text); margin-top: 4px; font-weight: 600;">' + step.input + '</div>' +
+                        '<div style="font-size: 10.5px; font-weight: 600; color: var(--color-brown); text-transform: uppercase;">Input Spec</div>' +
+                        '<div style="font-size: 12.5px; color: var(--color-text); margin-top: 4px; font-weight: 500; line-height: 1.5;">' + step.input + '</div>' +
                     '</div>' +
                     '<div style="background: var(--color-bg-subtle); border-radius: var(--radius); padding: 14px;">' +
-                        '<div style="font-size: 10.5px; font-weight: 800; color: var(--color-green-accent); text-transform: uppercase;">Algorithm Execution</div>' +
-                        '<div style="font-size: 12.5px; color: var(--color-text); margin-top: 4px; font-weight: 600;">' + step.process + '</div>' +
+                        '<div style="font-size: 10.5px; font-weight: 600; color: var(--color-green-accent); text-transform: uppercase;">Algorithm Execution</div>' +
+                        '<div style="font-size: 12.5px; color: var(--color-text); margin-top: 4px; font-weight: 500; line-height: 1.5;">' + step.process + '</div>' +
                     '</div>' +
                     '<div style="background: var(--color-green-light); border-radius: var(--radius); padding: 14px;">' +
-                        '<div style="font-size: 10.5px; font-weight: 800; color: var(--color-green-primary); text-transform: uppercase;">Output Artifact</div>' +
-                        '<div style="font-size: 12.5px; color: var(--color-green-primary); margin-top: 4px; font-weight: 700;">' + step.output + '</div>' +
+                        '<div style="font-size: 10.5px; font-weight: 600; color: var(--color-green-primary); text-transform: uppercase;">Output Artifact</div>' +
+                        '<div style="font-size: 12.5px; color: var(--color-green-primary); margin-top: 4px; font-weight: 600; line-height: 1.5;">' + step.output + '</div>' +
                     '</div>' +
                 '</div>' +
                 '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">' +
                     '<div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 16px;">' +
-                        '<div style="font-size: 11px; font-weight: 800; color: var(--color-green-primary); text-transform: uppercase; margin-bottom: 10px;">Validation &amp; Specifications</div>' +
+                        '<div style="font-size: 11px; font-weight: 600; color: var(--color-green-primary); text-transform: uppercase; margin-bottom: 10px;">Validation &amp; Specifications</div>' +
                         '<ul style="list-style: none; padding: 0; margin: 0;">' + bulletsHtml + '</ul>' +
                     '</div>' +
                     '<div style="display: flex; flex-direction: column; gap: 10px;">' +
@@ -580,7 +580,7 @@ const PIPELINE_DATA = {
             '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--color-border-subtle);">' +
                 '<div>' +
                     '<div class="badge badge-success" style="margin-bottom: 6px;">' + step.stageTag + '</div>' +
-                    '<h3 style="font-size: var(--text-xl); font-weight: 800; color: var(--color-green-primary); margin: 0;">' + step.title + '</h3>' +
+                    '<h3 style="font-size: var(--text-xl); font-weight: 700; color: var(--color-green-primary); margin: 0;">' + step.title + '</h3>' +
                 '</div>' +
                 '<div>' + toggleHtml + '</div>' +
             '</div>' +

@@ -32,7 +32,7 @@
     padding: 6px 12px;
     border-radius: var(--radius-xs);
     font-size: var(--text-xs);
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     color: var(--color-text);
     display: inline-flex;
@@ -81,7 +81,8 @@
     background: var(--color-bg-subtle);
     color: var(--color-text);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -97,11 +98,11 @@
 
 /* Forecast Executive KPI Hero Banner */
 .forecast-kpi-banner {
-    background: linear-gradient(135deg, var(--color-green-primary) 0%, #295B30 60%, var(--color-green-accent) 100%);
+    background: var(--color-green-primary);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
     color: #FFFFFF;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
     margin-bottom: var(--space-6);
     position: relative;
     overflow: hidden;
@@ -121,9 +122,7 @@
 }
 
 .forecast-kpi-stat {
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius);
     padding: var(--space-3) var(--space-4);
@@ -131,7 +130,7 @@
 
 .forecast-kpi-stat-label {
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: #BBF7D0;
@@ -141,14 +140,16 @@
 .forecast-kpi-stat-val {
     font-family: var(--font-mono);
     font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-    font-weight: 800;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     color: #FFFFFF;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 .forecast-kpi-stat-sub {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.4;
     margin-top: 2px;
 }
 
@@ -170,14 +171,14 @@
 .seg-tab-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
+    gap: 6px;
+    padding: 8px 12px;
     border-radius: var(--radius);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     min-height: 44px;
     white-space: nowrap;
